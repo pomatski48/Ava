@@ -8,6 +8,7 @@ import com.example.esphomeproto.api.VoiceAssistantEvent
 import com.example.esphomeproto.api.VoiceAssistantEventResponse
 import com.example.esphomeproto.api.voiceAssistantAnnounceFinished
 import com.example.esphomeproto.api.voiceAssistantAudio
+import com.example.esphomeproto.api.voiceAssistantAudioSettings
 import com.example.esphomeproto.api.voiceAssistantRequest
 import com.google.protobuf.ByteString
 import com.google.protobuf.MessageLite
@@ -46,6 +47,9 @@ class VoicePipeline(
         sendMessage(voiceAssistantRequest {
             start = true
             this.wakeWordPhrase = wakeWordPhrase
+            audioSettings = voiceAssistantAudioSettings {
+                volumeMultiplier = 1.0f
+            }
         })
     }
 
